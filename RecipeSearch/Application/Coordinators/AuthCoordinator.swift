@@ -29,6 +29,8 @@ class AuthCoordinator: Coordinator {
         welcomeVC.onTryDemoAccount = { [weak self] in
             print("Try the demo account - from AuthCoordinator")
             guard let strongSelf = self else { return }
+            
+            strongSelf.onFinish?()
         }
         
         navigationController.setViewControllers([welcomeVC], animated: false)

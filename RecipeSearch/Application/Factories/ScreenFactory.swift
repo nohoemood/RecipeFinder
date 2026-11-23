@@ -5,7 +5,10 @@ import UIKit
 
 class ScreenFactory {
     
+    // MARK: Auth -
     func makeWelcomeVC() -> WelcomeVC { return WelcomeVC() }
-//    func createAccountVC() -> CreateAccountVC { return CreateAccountVC() }
+    
+    // MARK: Feed -
+    func makeFeedVC() -> FeedVC { return FeedVC() }
     
 }

@@ -24,7 +24,20 @@ class AppCoordinator: Coordinator {
     private func showAuth() {
         let authCoordinator = AuthCoordinator(navigationController: navigationController, screenFactory: screenFactory)
         
+        authCoordinator.onFinish = { [weak self] in
+            guard let strongSelf = self else { return }
+            
+            strongSelf.showFeed()
+        }
+        
         childCoordinators.append(authCoordinator)
         authCoordinator.start()
+    }
+    
+    private func showFeed() {
+        let feedCoordinator = FeedCoordinator(navigationController: navigationController, screenFactory: screenFactory)
+        
+        childCoordinators.append(feedCoordinator)
+        feedCoordinator.start()
     }
 }
