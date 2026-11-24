@@ -56,11 +56,6 @@ final class ButtonsView: UIView {
         super.layoutSubviews()
 
         buttonStackView.layoutIfNeeded()
-
-        print("ButtonsView:", bounds)
-        print("StackView:", buttonStackView.frame)
-        print("Create button:", createAccButton.frame)
-        print("Log in button:", logInButton.frame)
     }
 
     // MARK: Functions -

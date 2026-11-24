@@ -3,41 +3,88 @@
 import Foundation
 import UIKit
 
-class AppCoordinator: Coordinator {
-    var navigationController: UINavigationController
+class AppCoordinator: NSObject, Coordinator {
+    
+    private let tabBarDelegate = TabBarDelegate()
+    
+    private let screenFactory: ScreenFactory
+    private let preferences: AppPreferences
+    private let window: UIWindow
+    
     var childCoordinators: [Coordinator] = []
     var onFinish: (() -> Void)?
     
-    var screenFactory: ScreenFactory
-
     // MARK: Init -
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
-        self.navigationController = navigationController
+    init(screenFactory: ScreenFactory, preferences: AppPreferences, window: UIWindow) {
         self.screenFactory = screenFactory
+        self.preferences = preferences
+        self.window = window
+        
+        self.preferences.disableDemoMode()
+        
+        super.init()
     }
 
+    // MARK: Start -
     func start() {
-        showAuth()
+        let feedNC = UINavigationController()
+        let savedNC = UINavigationController()
+
+        let preferences = preferences.isDemoModeEnabled
+
+        if preferences == false {
+            showAuth()
+        } else {
+            tabBarDelegate.didSelect = { [weak self] in
+                guard let strongSelf = self else { return }
+                strongSelf.showSaved(navigationController: savedNC)
+            }
+            showFeed(navigationController: feedNC)
+            
+            let tabBar = screenFactory.makeTabBar(feedNC: feedNC, savedNC: savedNC, delegate: tabBarDelegate)
+            
+            UIView.transition(with: window, duration: 0.25, options: .transitionCrossDissolve) {
+                self.window.rootViewController = tabBar
+            }
+        }
     }
     
-    // MARK: UserFlow -
+    // MARK: Auth -
     private func showAuth() {
-        let authCoordinator = AuthCoordinator(navigationController: navigationController, screenFactory: screenFactory)
+        let authNC = UINavigationController()
+        let authCoordinator = AuthCoordinator(navigationController: authNC, screenFactory: screenFactory)
         
         authCoordinator.onFinish = { [weak self] in
             guard let strongSelf = self else { return }
             
-            strongSelf.showFeed()
+            strongSelf.preferences.enableDemoMode()
+            print("Log in as a 'Demo account'")
+            
+            strongSelf.start()
         }
         
         childCoordinators.append(authCoordinator)
         authCoordinator.start()
+        
+        window.rootViewController = authNC
     }
     
-    private func showFeed() {
-        let feedCoordinator = FeedCoordinator(navigationController: navigationController, screenFactory: screenFactory)
+    // MARK: Feed -
+    private func showFeed(navigationController: UINavigationController) {
+        let feedNC = navigationController
+        let feedCoordinator = FeedCoordinator(navigationController: feedNC, screenFactory: screenFactory)
         
         childCoordinators.append(feedCoordinator)
         feedCoordinator.start()
+    }
+    
+    // MARK: Saved -
+    private func showSaved(navigationController: UINavigationController) {
+        guard !childCoordinators.contains(where: { $0 is SavedCoordinator }) else { return }
+
+        let coordinator = SavedCoordinator(navigationController: navigationController, screenFactory: screenFactory)
+
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }

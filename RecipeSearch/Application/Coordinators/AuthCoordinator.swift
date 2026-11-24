@@ -4,12 +4,14 @@ import Foundation
 import UIKit
 
 class AuthCoordinator: Coordinator {
+    
     var navigationController: UINavigationController
     var childCoordinators: [Coordinator] = []
     var onFinish: (() -> ())? = {}
     
     var screenFactory: ScreenFactory
 
+    // MARK: Init -
     init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
@@ -19,20 +21,18 @@ class AuthCoordinator: Coordinator {
         let welcomeVC = screenFactory.makeWelcomeVC()
         
         welcomeVC.onCreateAccount = {
-            print("Create account - from AuthCoordinator")
+            print("tapped - Create account\nPath: Application/Coordinators/AuthCoordinator\n")
         }
         
         welcomeVC.onLogIn = {
-            print("Log in - from AuthCoordinator")
+            print("tapped - Log in\nPath: Application/Coordinators/AuthCoordinator\n")
         }
         
         welcomeVC.onTryDemoAccount = { [weak self] in
-            print("Try the demo account - from AuthCoordinator")
             guard let strongSelf = self else { return }
-            
             strongSelf.onFinish?()
         }
         
-        navigationController.setViewControllers([welcomeVC], animated: false)
+        navigationController.setViewControllers([welcomeVC], animated: true)
     }
 }

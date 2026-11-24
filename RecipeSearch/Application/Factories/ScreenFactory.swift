@@ -11,4 +11,7 @@ class ScreenFactory {
     // MARK: Feed -
     func makeFeedVC() -> FeedVC { return FeedVC() }
     
+    // MARK: Saved -
+    func makeSavedVC() -> SavedVC { return SavedVC() }
+    
 }

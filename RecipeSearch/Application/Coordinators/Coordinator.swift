@@ -4,8 +4,9 @@ import Foundation
 import UIKit
 
 protocol Coordinator: AnyObject {
-    var navigationController: UINavigationController { get }
+    // var navigationController: UINavigationController { get }
     var childCoordinators: [Coordinator] { get set }
+    
     var onFinish: (() -> (Void))? { get set }
     
     func start()

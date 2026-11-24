@@ -14,7 +14,7 @@
 		047276913076FFE5001FEA03 /* Exceptions for "RecipeSearch" folder in "RecipeSearch" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Application/Info.plist,
+				Application/AppSetup/Info.plist,
 			);
 			target = 0472767E3076FFE4001FEA03 /* RecipeSearch */;
 		};
@@ -147,7 +147,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = W4FZ53QW9L;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RecipeSearch/Application/Info.plist;
+				INFOPLIST_FILE = RecipeSearch/Application/AppSetup/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				INFOPLIST_KEY_UIMainStoryboardFile = "";
@@ -179,7 +179,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = W4FZ53QW9L;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RecipeSearch/Application/Info.plist;
+				INFOPLIST_FILE = RecipeSearch/Application/AppSetup/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				INFOPLIST_KEY_UIMainStoryboardFile = "";

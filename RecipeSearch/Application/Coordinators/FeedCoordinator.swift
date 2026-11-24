@@ -4,12 +4,15 @@ import Foundation
 import UIKit
 
 class FeedCoordinator: Coordinator {
-    let navigationController: UINavigationController
+    
+    private let navigationController: UINavigationController
+    private let screenFactory: ScreenFactory
+    
     var childCoordinators: [Coordinator] = []
+
     var onFinish: (() -> Void)?
     
-    var screenFactory: ScreenFactory
-    
+    // MARK: Init -
     init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
@@ -18,6 +21,6 @@ class FeedCoordinator: Coordinator {
     func start() {
         let feedViewController = screenFactory.makeFeedVC()
         
-        navigationController.setViewControllers([feedViewController], animated: false)
+        navigationController.setViewControllers([feedViewController], animated: true)
     }
 }
