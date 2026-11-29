@@ -18,6 +18,7 @@ Designed in Figma before development. [View Figma Mockup](https://www.figma.com/
 4. MVVM + C with Clean Architecture
 5. GCD
 6. URLSession, Codable
+7. CoreData, UserDefaults
 
 ## Getting started
 1. Clone the repo: `git clone https://github.com/nohoemood/RecipeFinder.git`
