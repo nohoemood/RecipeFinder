@@ -6,10 +6,12 @@
       "scale" : "1x"
     },
     {
+      "filename" : "fullSizeL 1.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "fullSizeL 2.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

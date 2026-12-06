@@ -6,12 +6,18 @@ import UIKit
 class ScreenFactory {
     
     // MARK: Auth -
-    func makeWelcomeVC() -> WelcomeVC { return WelcomeVC() }
+    func makeWelcomeVC() -> WelcomeVC {
+        return WelcomeVC()
+    }
     
     // MARK: Feed -
-    func makeFeedVC() -> FeedVC { return FeedVC() }
+    func makeFeedVC() -> FeedVC {
+        return FeedVC()
+    }
     
     // MARK: Saved -
-    func makeSavedVC() -> SavedVC { return SavedVC() }
+    func makeSavedVC() -> SavedVC {
+        return SavedVC()
+    }
     
 }

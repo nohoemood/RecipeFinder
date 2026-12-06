@@ -1,0 +1,111 @@
+<section id="uikit-safe-area">
+  <style>
+    #uikit-safe-area {
+      display: grid;
+      gap: var(--font-size-base);
+      justify-items: center;
+      --guide: var(--viz-series-1, var(--blue));
+      --system: color-mix(in srgb, var(--foreground) 7%, var(--background));
+    }
+    #uikit-safe-area .phone-diagram {
+      width: min(100%, 344px);
+      display: grid;
+      grid-template-rows: 44px 190px 58px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--foreground);
+      border-radius: 25px;
+      background: var(--background);
+      color: var(--foreground);
+    }
+    #uikit-safe-area .system-band {
+      display: grid;
+      place-items: center;
+      background: var(--system);
+    }
+    #uikit-safe-area .safe-rect {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      text-align: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #uikit-safe-area .guide-edge {
+      border-block-start: 1px dashed var(--guide);
+      padding: 3px 4px;
+    }
+    #uikit-safe-area .guide-edge:last-child {
+      border-block: 0 1px dashed var(--guide);
+    }
+    #uikit-safe-area .edge-label {
+      background: var(--background);
+      padding-inline: 5px;
+    }
+    #uikit-safe-area .region-name {
+      align-self: center;
+      justify-self: center;
+      background: var(--background);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    #uikit-safe-area .collection-shape {
+      position: absolute;
+      z-index: 0;
+      inset: 44px 0 0;
+      background: color-mix(in srgb, var(--guide) 23%, transparent);
+      border-block-start: 2px solid var(--guide);
+    }
+    #uikit-safe-area[data-anchor="bottom"] .collection-shape { inset-block-start: 234px; }
+    #uikit-safe-area .tab-band { background: transparent; z-index: 1; }
+    #uikit-safe-area .home-mark {
+      width: 52px;
+      height: 3px;
+      background: var(--foreground);
+      border-radius: 3px;
+    }
+  </style>
+  <div class="viz-row" role="group" aria-label="Куда привязан верх коллекции">
+    <button class="btn" type="button" data-choice="top" aria-pressed="true"><code>topAnchor</code></button>
+    <button class="btn" type="button" data-choice="bottom" aria-pressed="false"><code>bottomAnchor</code></button>
+  </div>
+  <div class="phone-diagram" role="img" aria-label="Контур FeedContentView. Safe area между строкой состояния и областью таб-бара.">
+    <div class="system-band text-small">Строка состояния</div>
+    <div class="safe-rect">
+      <div class="guide-edge"><code class="edge-label">topAnchor</code></div>
+      <code class="region-name">safeAreaLayoutGuide</code>
+      <div class="guide-edge"><code class="edge-label">bottomAnchor</code></div>
+    </div>
+    <div class="system-band tab-band text-small"><span>Таб-бар</span><span class="home-mark"></span></div>
+    <div class="collection-shape" aria-hidden="true"></div>
+  </div>
+  <div class="text-small" aria-live="polite" data-status>Заливка — collectionView, она начинается под строкой состояния.</div>
+  <script>
+    {
+      const root = document.getElementById("uikit-safe-area");
+      const buttons = root.querySelectorAll("[data-choice]");
+      const status = root.querySelector("[data-status]");
+      const update = (anchor) => {
+        root.dataset.anchor = anchor;
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.choice === anchor));
+        });
+        status.textContent = anchor === "top"
+          ? "Заливка — collectionView, она начинается под строкой состояния."
+          : "Заливка — collectionView, она начинается у таб-бара.";
+      };
+      update(window.openai?.widgetState?.modelContent?.anchor === "bottom" ? "bottom" : "top");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const anchor = button.dataset.choice;
+          update(anchor);
+          window.openai?.setWidgetState?.({ modelContent: { anchor } })?.catch(() => {});
+        });
+      });
+      window.addEventListener("openai:set_globals", (event) => {
+        const anchor = event.detail?.globals?.widgetState?.modelContent?.anchor;
+        if (anchor === "top" || anchor === "bottom") update(anchor);
+      });
+    }
+  </script>
+</section>

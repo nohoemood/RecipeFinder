@@ -21,8 +21,9 @@ final class WelcomeVC: UIViewController {
 
     // MARK: Functions -
     private func createContentView() -> UIView {
-        let contentView = ContentView(frame: .zero)
+        let contentView = WelcomeContentView(frame: .zero)
         
+        // Buttons action
         contentView.onCreateAccount = { [weak self] in
             guard let strongSelf = self else { return }
             strongSelf.onCreateAccount?()

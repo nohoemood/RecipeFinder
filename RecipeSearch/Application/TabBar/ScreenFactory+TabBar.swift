@@ -4,6 +4,7 @@ import Foundation
 import UIKit
 
 extension ScreenFactory {
+    static let savedTabIdentifier = "saved"
     
     func makeTabBar(feedNC: UINavigationController, savedNC: UINavigationController, delegate: UITabBarControllerDelegate) -> UITabBarController {
         let feedTab = UITab(
@@ -15,7 +16,7 @@ extension ScreenFactory {
         let savedTab = UITab(
             title: "Saved",
             image: UIImage(systemName: "book.pages.fill"),
-            identifier: "saved"
+            identifier: Self.savedTabIdentifier
         ) { _ in savedNC }
 
         let tabBarController = UITabBarController()

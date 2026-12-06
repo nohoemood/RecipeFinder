@@ -20,7 +20,8 @@ class AppCoordinator: NSObject, Coordinator {
         self.preferences = preferences
         self.window = window
         
-        self.preferences.disableDemoMode()
+        // Test
+//        self.preferences.disableDemoMode()
         
         super.init()
     }
@@ -35,9 +36,9 @@ class AppCoordinator: NSObject, Coordinator {
         if preferences == false {
             showAuth()
         } else {
-            tabBarDelegate.didSelect = { [weak self] in
-                guard let strongSelf = self else { return }
-                strongSelf.showSaved(navigationController: savedNC)
+            tabBarDelegate.didSelect = { [weak self] identifier in
+                guard identifier == ScreenFactory.savedTabIdentifier else { return }
+                self?.showSaved(navigationController: savedNC)
             }
             showFeed(navigationController: feedNC)
             
@@ -54,13 +55,14 @@ class AppCoordinator: NSObject, Coordinator {
         let authNC = UINavigationController()
         let authCoordinator = AuthCoordinator(navigationController: authNC, screenFactory: screenFactory)
         
-        authCoordinator.onFinish = { [weak self] in
-            guard let strongSelf = self else { return }
-            
-            strongSelf.preferences.enableDemoMode()
+        authCoordinator.onFinish = { [weak self, weak authCoordinator] in
+            guard let self, let authCoordinator else { return }
+
+            self.preferences.enableDemoMode()
             print("Log in as a 'Demo account'")
-            
-            strongSelf.start()
+
+            self.childCoordinators.removeAll { $0 === authCoordinator }
+            self.start()
         }
         
         childCoordinators.append(authCoordinator)

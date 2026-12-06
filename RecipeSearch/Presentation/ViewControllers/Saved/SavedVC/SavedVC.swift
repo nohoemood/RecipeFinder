@@ -3,7 +3,7 @@
 import Foundation
 import UIKit
 
-class SavedVC: UIViewController {
+final class SavedVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()

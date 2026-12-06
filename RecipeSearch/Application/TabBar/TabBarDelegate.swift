@@ -5,10 +5,10 @@ import UIKit
 
 class TabBarDelegate: NSObject, UITabBarControllerDelegate {
 
-    var didSelect: (() -> Void)?
+    var didSelect: ((String) -> Void)?
     
     func tabBarController(_ tabBarController: UITabBarController, didSelectTab selectedTab: UITab, previousTab: UITab?) {
-        didSelect?()
+        didSelect?(selectedTab.identifier)
     }
 }
 

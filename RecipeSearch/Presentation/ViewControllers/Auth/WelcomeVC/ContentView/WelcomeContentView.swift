@@ -3,7 +3,7 @@
 import Foundation
 import UIKit
 
-final class ContentView: UIView {
+final class WelcomeContentView: UIView {
 
     // MARK: UI -
     private let headerView = HeaderView()
