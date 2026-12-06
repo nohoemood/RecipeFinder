@@ -22,6 +22,6 @@ class FeedCoordinator: Coordinator {
         let feedViewController = screenFactory.makeFeedVC()
         
         navigationController.setNavigationBarHidden(true, animated: false)
-        navigationController.setViewControllers([feedViewController], animated: true)
+        navigationController.setViewControllers([feedViewController], animated: false)
     }
 }

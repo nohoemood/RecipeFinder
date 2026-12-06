@@ -12,6 +12,7 @@
         <attribute name="country" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="String"/>
         <attribute name="instructions" optional="YES" attributeType="String"/>
+        <attribute name="measures" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="NSArray"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="pictureLink" optional="YES" attributeType="String"/>
         <attribute name="sourceLink" optional="YES" attributeType="String"/>

@@ -5,9 +5,16 @@ import UIKit
 
 class ScreenFactory {
     
+    public let coreSavedRecipesRepo: CoreSavedRecipesRepo
+    
+    init(coreSavedRecipesRepo: CoreSavedRecipesRepo) {
+        self.coreSavedRecipesRepo = coreSavedRecipesRepo
+    }
+    
     // MARK: Auth -
     func makeWelcomeVC() -> WelcomeVC {
-        return WelcomeVC()
+        let vc = WelcomeVC(coreSavedRecipesRepo: coreSavedRecipesRepo)
+        return vc
     }
     
     // MARK: Feed -

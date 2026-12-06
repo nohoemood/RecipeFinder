@@ -21,7 +21,7 @@ class AppCoordinator: NSObject, Coordinator {
         self.window = window
         
         // Test
-//        self.preferences.disableDemoMode()
+        self.preferences.disableDemoMode()
         
         super.init()
     }
@@ -44,9 +44,34 @@ class AppCoordinator: NSObject, Coordinator {
             
             let tabBar = screenFactory.makeTabBar(feedNC: feedNC, savedNC: savedNC, delegate: tabBarDelegate)
             
-            UIView.transition(with: window, duration: 0.25, options: .transitionCrossDissolve) {
-                self.window.rootViewController = tabBar
-            }
+            showMainTabs(tabBar)
+        }
+    }
+
+    private func showMainTabs(_ tabBar: UITabBarController) {
+        guard window.isKeyWindow,
+              window.rootViewController != nil,
+              !UIAccessibility.isReduceMotionEnabled,
+              let snapshot = window.snapshotView(afterScreenUpdates: false)
+        else {
+            window.rootViewController = tabBar
+            return
+        }
+
+        UIView.performWithoutAnimation {
+            window.rootViewController = tabBar
+            window.layoutIfNeeded()
+
+            snapshot.frame = window.bounds
+            snapshot.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            snapshot.isUserInteractionEnabled = false
+            window.addSubview(snapshot)
+        }
+
+        UIView.animate(withDuration: 0.25) {
+            snapshot.alpha = 0
+        } completion: { _ in
+            snapshot.removeFromSuperview()
         }
     }
     

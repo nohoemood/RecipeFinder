@@ -1,8 +1,8 @@
-// SavedRecipe.swift by mac 01.12.2026 
+// Recipe.swift by mac 01.12.2026
 
 import Foundation
 
-struct SavedRecipe: Identifiable {
+struct Recipe: Identifiable {
     let id: UUID
     
     let name: String

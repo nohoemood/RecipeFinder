@@ -7,6 +7,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     private var appCoordinator: AppCoordinator?
+    private let coreDataStack = CoreStack()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
@@ -14,7 +15,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = UIWindow(windowScene: windowScene)
         self.window = window
         
-        let screenFactory = ScreenFactory()
+        // coredata SavedRecipes repository
+        let coreSavedRecipesRepository = CoreSavedRecipesRepo(context: coreDataStack.viewContext)
+        
+        let screenFactory = ScreenFactory(coreSavedRecipesRepository: coreSavedRecipesRepository)
         let preferences = AppPreferences()
 
         let appCoordinator = AppCoordinator(screenFactory: screenFactory, preferences: preferences, window: window)
