@@ -13,13 +13,16 @@ class ScreenFactory {
     
     // MARK: Auth -
     func makeWelcomeVC() -> WelcomeVC {
-        let vc = WelcomeVC(coreSavedRecipesRepo: coreSavedRecipesRepo)
+        let vc = WelcomeVC()
         return vc
     }
     
     // MARK: Feed -
     func makeFeedVC() -> FeedVC {
-        return FeedVC()
+        let vm = FeedViewModel(repo: coreSavedRecipesRepo)
+        let vc = FeedVC(viewModel: vm)
+        
+        return vc
     }
     
     // MARK: Saved -

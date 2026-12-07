@@ -29,7 +29,7 @@ final class FeedContentView: UIView {
     private let delegate = FeedCVDelegate()
     private let dataSource = FeedCVDataSource()
     
-    // MARK: Init -
+    // MARK: LifeCircly -
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
@@ -41,16 +41,6 @@ final class FeedContentView: UIView {
     }
 
     // MARK: Functions -
-    private func registerCV() {
-        // Headers
-        collectionView.register(FeedCVHeader.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: FeedCVHeader.self.description())
-        
-        // Cells
-        collectionView.register(FeedCVRandomCell.self, forCellWithReuseIdentifier: FeedCVRandomCell.self.description())
-        collectionView.register(FeedCVSavedCell.self, forCellWithReuseIdentifier: FeedCVSavedCell.self.description())
-        collectionView.register(FeedCVCategoryCell.self, forCellWithReuseIdentifier: FeedCVCategoryCell.self.description())
-    }
-    
     private func setupUI() {
         backgroundColor = AppColor.Background.primary
 
@@ -71,6 +61,16 @@ final class FeedContentView: UIView {
             collectionView.trailingAnchor.constraint(equalTo: trailingAnchor),
             collectionView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
+    }
+    
+    private func registerCV() {
+        // Headers
+        collectionView.register(FeedCVHeader.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: FeedCVHeader.self.description())
+        
+        // Cells
+        collectionView.register(FeedCVRandomCell.self, forCellWithReuseIdentifier: FeedCVRandomCell.self.description())
+        collectionView.register(FeedCVSavedCell.self, forCellWithReuseIdentifier: FeedCVSavedCell.self.description())
+        collectionView.register(FeedCVCategoryCell.self, forCellWithReuseIdentifier: FeedCVCategoryCell.self.description())
     }
 }
 

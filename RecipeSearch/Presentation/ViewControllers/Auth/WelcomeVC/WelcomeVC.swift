@@ -4,24 +4,12 @@ import UIKit
 
 final class WelcomeVC: UIViewController {
 
-    // MARK: Repositories -
-    let coreSavedRecipesRepo: CoreSavedRecipesRepo
-    
     // MARK: Callback -
     var onCreateAccount: (() -> Void)?
     var onLogIn: (() -> Void)?
     var onTryDemoAccount: (() -> Void)?
     
     // MARK: LifeCircle -
-    init(coreSavedRecipesRepo: CoreSavedRecipesRepo) {
-        self.coreSavedRecipesRepo = coreSavedRecipesRepo
-        super.init()
-    }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
     override func loadView() {
         super.loadView()
         self.view = createContentView()

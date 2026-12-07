@@ -18,7 +18,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // coredata SavedRecipes repository
         let coreSavedRecipesRepository = CoreSavedRecipesRepo(context: coreDataStack.viewContext)
         
-        let screenFactory = ScreenFactory(coreSavedRecipesRepository: coreSavedRecipesRepository)
+        let screenFactory = ScreenFactory(coreSavedRecipesRepo: coreSavedRecipesRepository)
         let preferences = AppPreferences()
 
         let appCoordinator = AppCoordinator(screenFactory: screenFactory, preferences: preferences, window: window)
